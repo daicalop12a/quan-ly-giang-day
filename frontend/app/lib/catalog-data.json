@@ -1,0 +1,173 @@
+{
+  "khoa": {
+    "table": "Khoa",
+    "key": "maKhoa",
+    "title": "Khoa",
+    "status": true,
+    "fields": [
+      {
+        "name": "maKhoa",
+        "label": "Mã khoa",
+        "type": "code",
+        "length": 10
+      },
+      {
+        "name": "tenKhoa",
+        "label": "Tên khoa",
+        "type": "text",
+        "length": 100
+      }
+    ]
+  },
+  "phong-hoc": {
+    "table": "PhongHoc",
+    "key": "maPhong",
+    "title": "Phòng học",
+    "status": true,
+    "fields": [
+      {
+        "name": "maPhong",
+        "label": "Mã phòng",
+        "type": "code",
+        "length": 10
+      },
+      {
+        "name": "tenPhong",
+        "label": "Tên phòng",
+        "type": "text",
+        "length": 50
+      },
+      {
+        "name": "sucChua",
+        "label": "Sức chứa",
+        "type": "number",
+        "min": 1,
+        "max": 32767,
+        "integer": true
+      },
+      {
+        "name": "loaiPhong",
+        "label": "Loại phòng",
+        "type": "select",
+        "choices": [
+          "LY_THUYET",
+          "THUC_HANH"
+        ]
+      }
+    ]
+  },
+  "mon-hoc": {
+    "table": "MonHoc",
+    "key": "maMonHoc",
+    "title": "Môn học",
+    "status": true,
+    "fields": [
+      {
+        "name": "maMonHoc",
+        "label": "Mã môn học",
+        "type": "code",
+        "length": 10
+      },
+      {
+        "name": "tenMonHoc",
+        "label": "Tên môn học",
+        "type": "text",
+        "length": 150
+      },
+      {
+        "name": "soTinChi",
+        "label": "Số tín chỉ",
+        "type": "number",
+        "min": 1,
+        "max": 255,
+        "integer": true
+      },
+      {
+        "name": "soTiet",
+        "label": "Số tiết",
+        "type": "number",
+        "min": 1,
+        "max": 32767,
+        "integer": true
+      },
+      {
+        "name": "tyLeQuaTrinh",
+        "label": "Tỷ lệ quá trình",
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "integer": false
+      },
+      {
+        "name": "tyLeCuoiKy",
+        "label": "Tỷ lệ cuối kỳ",
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "integer": false
+      },
+      {
+        "name": "maKhoa",
+        "label": "Khoa quản lý",
+        "type": "khoa",
+        "length": 10
+      }
+    ]
+  },
+  "hoc-ky": {
+    "table": "HocKy",
+    "key": "maHocKy",
+    "title": "Học kỳ",
+    "status": false,
+    "fields": [
+      {
+        "name": "maHocKy",
+        "label": "Mã học kỳ",
+        "type": "code",
+        "length": 10
+      },
+      {
+        "name": "tenHocKy",
+        "label": "Tên học kỳ",
+        "type": "text",
+        "length": 50
+      },
+      {
+        "name": "namHoc",
+        "label": "Năm học",
+        "type": "year",
+        "length": 9
+      },
+      {
+        "name": "ngayBatDau",
+        "label": "Ngày bắt đầu",
+        "type": "date"
+      },
+      {
+        "name": "ngayKetThuc",
+        "label": "Ngày kết thúc",
+        "type": "date"
+      },
+      {
+        "name": "dangKyTu",
+        "label": "Mở đăng ký",
+        "type": "datetime"
+      },
+      {
+        "name": "dangKyDen",
+        "label": "Đóng đăng ký",
+        "type": "datetime"
+      },
+      {
+        "name": "danhGiaTu",
+        "label": "Mở đánh giá",
+        "type": "datetime"
+      },
+      {
+        "name": "danhGiaDen",
+        "label": "Đóng đánh giá",
+        "type": "datetime"
+      }
+    ]
+  }
+}

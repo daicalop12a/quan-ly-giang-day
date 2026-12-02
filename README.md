@@ -1,0 +1,76 @@
+# Quản lý giảng dạy
+
+Website môn CSDL nâng cao. Frontend Next.js, API Express, SQL Server dùng Windows Authentication. Database hiện tại: `QuanLyGiangDay_V2`, 12 bảng.
+
+## Đợt cập nhật: danh mục
+
+- Tổng quan lấy số lượng thật từ API.
+- Khoa, phòng học, môn học, học kỳ: xem, thêm, sửa, tìm kiếm và phân trang 10 dòng.
+- Khoa/phòng/môn: ngừng hoạt động và mở lại; không xóa dữ liệu.
+- Kiểm tra trường bắt buộc, mã trùng, tỷ lệ điểm, số tín chỉ, sức chứa và ngày tháng.
+- Giữ endpoint khoa và dữ liệu đã có. Không thêm bảng, không nạp dữ liệu giả.
+
+Đăng nhập/phân quyền, hồ sơ GV/SV, lớp học phần, lịch, đăng ký học, điểm danh, điểm, đánh giá và hoạt động chưa được triển khai trong đợt này. API hiện chỉ phục vụ phát triển local.
+
+## Cài đặt
+
+1. SQL Server: database 12 bảng đã tạo theo hướng dẫn trước.
+2. Mở `database/02_danh_muc.sql` trong SSMS, chạy toàn bộ bằng F5. Script tạo/cập nhật 15 procedure, không thêm/xóa bảng hay sửa dữ liệu hiện có. Có thể chạy lại. Nếu SSMS báo lỗi thì sửa lỗi trước khi dùng tính năng mới.
+3. Giữ các file cấu hình local hiện có; nếu chưa có, sao chép `.env.example` thành `.env` trong backend và `.env.local` trong frontend rồi điền server/driver thực tế.
+
+Terminal backend:
+
+```powershell
+cd backend
+npm.cmd ci
+npm.cmd start
+```
+
+Terminal frontend:
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Mở http://localhost:3000. Backend mặc định http://localhost:5000. Nếu chỉ cập nhật mã và đã cài đủ thư viện thì không cần chạy lại `npm ci`.
+
+## Cấu hình
+
+Backend: `PORT`, `DB_SERVER`, `DB_NAME`, `DB_DRIVER`, tùy chọn `FRONTEND_URL` (mặc định http://localhost:3000). Giữ driver ODBC 17/18 đúng với máy. Không đưa `.env` hoặc mật khẩu lên Git.
+
+Frontend: `NEXT_PUBLIC_API_URL`. Khởi động lại frontend sau khi thay file môi trường.
+
+## Kiểm tra
+
+```powershell
+cd backend
+npm.cmd test
+```
+
+Test dùng SQL giả lập để kiểm tra HTTP, validation và ánh xạ lỗi; không kết nối, không ghi database thật.
+
+```powershell
+cd frontend
+npm.cmd run build
+```
+
+Kiểm thử trên database thật: thêm khoa → phòng → học kỳ → môn; thử mã trùng, sức chứa 0, tỷ lệ không đủ 1, ngày kết thúc trước ngày bắt đầu. Sửa tên và tải lại trang. Ngừng rồi mở lại danh mục. Môn chỉ được gán khoa đang hoạt động.
+
+## Các file cần hiểu khi bảo vệ
+
+| File | Vai trò |
+|---|---|
+| `backend/server.js` | Kết nối SQL rồi khởi động API |
+| `backend/db.js` | Pool kết nối Windows Authentication, giữ từ dự án cũ |
+| `backend/catalogs.js` | Quy định trường dữ liệu và kiểm tra đầu vào |
+| `backend/app.js` | API gọi procedure bằng tham số, xử lý lỗi |
+| `database/02_danh_muc.sql` | Procedure cho từng danh mục |
+| `frontend/app/components/catalog-page.tsx` | Form, bảng, tìm kiếm, phân trang |
+| `frontend/app/lib/catalogs.ts` | Hàm gọi API và kiểu dữ liệu |
+| `frontend/app/components/navigation.tsx` | Menu điều hướng |
+
+Lịch học kỳ dùng giờ địa phương của trường: nhập `datetime-local`, truyền chuỗi ISO không múi giờ, SQL lưu DATETIME2 và trả chuỗi cùng giờ. Tránh đổi sang JavaScript Date khi gửi lên để không tự lệch giờ.
+
+SQL là nơi giữ ràng buộc cuối cùng; frontend/backend kiểm tra thêm để báo lỗi sớm. Cấu hình danh mục được giới hạn trong mã, không nhận tên bảng hay procedure từ người dùng.
