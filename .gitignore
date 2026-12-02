@@ -1,0 +1,29 @@
+# Thư viện
+node_modules/
+
+# Cấu hình riêng và mật khẩu
+.env
+.env.*
+!.env.example
+
+# Next.js và bản build
+.next/
+out/
+dist/
+build/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+
+# Log
+*.log
+
+# Cấu hình máy cá nhân
+.vscode/
+.DS_Store
+Thumbs.db
+
+# File database và backup
+*.bak
+*.mdf
+*.ldf
