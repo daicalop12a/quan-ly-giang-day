@@ -20,8 +20,8 @@ export default function AppShell({children}:{children:ReactNode}) {
   if(loading) return <div className="session-screen" role="status">Đang kiểm tra phiên đăng nhập...</div>;
   if(sessionError) return <div className="session-screen"><section className="panel"><h1>Chưa kết nối được hệ thống</h1><p role="alert">{sessionError}</p><button className="button primary" onClick={()=>refresh()}>Thử lại</button></section></div>;
   if(!user) return <div className="session-screen" role="status">Đang chuyển đến trang đăng nhập...</div>;
-  const forbidden = (path.startsWith('/danh-muc/') && user.vaiTro !== 'CANBO') || (path.startsWith('/quan-tri/') && user.vaiTro !== 'QTV');
-  const forbiddenTitle = path.startsWith('/quan-tri/') ? 'Chức năng dành cho quản trị viên' : 'Chức năng dành cho cán bộ quản lý';
+  const forbidden = (path.startsWith('/lop-hoc-phan') && !['CANBO','GIANGVIEN'].includes(user.vaiTro)) || (path.startsWith('/danh-muc/') && user.vaiTro !== 'CANBO') || (path.startsWith('/quan-tri/') && user.vaiTro !== 'QTV');
+  const forbiddenTitle = path.startsWith('/lop-hoc-phan') ? 'Chức năng dành cho cán bộ và giảng viên' : path.startsWith('/quan-tri/') ? 'Chức năng dành cho quản trị viên' : 'Chức năng dành cho cán bộ quản lý';
   async function signOut() {
     setBusy(true);setError('');
     try{await logout();router.replace('/dang-nhap');}catch(e){setError(e instanceof Error?e.message:'Không thể đăng xuất.');}finally{setBusy(false);}

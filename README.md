@@ -2,6 +2,10 @@
 
 Website môn CSDL nâng cao. Frontend Next.js, API Express, SQL Server dùng Windows Authentication. Database hiện tại: `QuanLyGiangDay_V2`, 12 bảng.
 
+## Đợt cập nhật: lớp học phần
+
+Cán bộ tạo/sửa lớp, phân công giảng viên và đổi trạng thái; giảng viên xem lớp được giao. Xem [HUONG_DAN_LOP_HOC_PHAN.md](HUONG_DAN_LOP_HOC_PHAN.md) để chạy script 05 và kiểm thử.
+
 ## Đợt cập nhật: tạo tài khoản
 
 QTV có thể xem, tìm kiếm và tạo tài khoản bốn vai trò. Xem [HUONG_DAN_TAO_TAI_KHOAN.md](HUONG_DAN_TAO_TAI_KHOAN.md).

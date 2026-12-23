@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs');
 const { randomBytes } = require('node:crypto');
 const { createApp } = require('../app');
+const {classStore}=require('./class-store');
 async function fixture(t, options = {}) {
   const password = 'Test-password-2026!';
   const hash = await bcrypt.hash(password,4);
@@ -8,6 +9,7 @@ async function fixture(t, options = {}) {
   const users = roles.map((role,index)=>({maNguoiDung:index+1,tenDangNhap:role.toLowerCase(),hoTen:role,vaiTro:role,matKhauHash:hash,trangThai:true,maHoSo:null}));
   users.push({...users[1],maNguoiDung:5,tenDangNhap:'locked',trangThai:false});
   const calls=[];const state={sqlError:null,accountError:null};
+  const runClassProcedure=classStore(users,state);
   const sql={Int:'int',Bit:'bit',VarChar:n=>'varchar'+n,NVarChar:n=>'nvarchar'+n,Decimal:()=> 'decimal'};
   const pool={request(){const params={};return {input(name,type,value){params[name]=value;return this;},async execute(name){
     calls.push({name,params});
@@ -30,6 +32,7 @@ async function fixture(t, options = {}) {
       users.push({...params,maNguoiDung:id,trangThai:true});
       return {recordset:[{maNguoiDung:id}]};
     }
+    const classResult=runClassProcedure(name,params);if(classResult)return classResult;
     if(state.sqlError)throw state.sqlError;
     return {recordset:[{maKhoa:'CNTT',tenKhoa:'Công nghệ thông tin',trangThai:true}]};
   }};}};

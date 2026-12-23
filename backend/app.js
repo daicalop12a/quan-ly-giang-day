@@ -4,6 +4,7 @@ const { catalogs, validate } = require('./catalogs');
 const cookieParser = require('cookie-parser');
 const { createAuth } = require('./auth');
 const { createAccountRouter } = require('./accounts');
+const { createClassRouter } = require('./classes');
 function createApp({ sql, pool }, authOptions = {}) {
   const app = express();
   app.disable('x-powered-by');
@@ -15,6 +16,7 @@ function createApp({ sql, pool }, authOptions = {}) {
   app.use('/api', auth.checkWriteRequest);
   app.use('/api/v1/auth', auth.router);
   app.use('/api/v1/nguoi-dung', createAccountRouter({ sql, pool }, auth));
+  app.use('/api/v1/lop-hoc-phan', createClassRouter({ sql, pool }, auth));
   app.get('/api/health', (req,res) => res.json({ success: true, message: 'Backend Quản lý giảng dạy đang hoạt động' }));
   function inputs(request, catalog, values) {
     for (const field of catalog.fields) {
@@ -59,7 +61,11 @@ function createApp({ sql, pool }, authOptions = {}) {
     else if (number === 50013) { status = 404; message = 'Không tìm thấy dữ liệu cần sửa.'; }
     else if (number === 547) { status = 409; message = 'Dữ liệu không hợp lệ hoặc đang được sử dụng.'; }
     else if (number >= 50010 && number <= 50019) { status = 400; message = error.message; }
-    else if (number === 2812) { status = 503; message = 'Chưa cài đủ thủ tục SQL. Hãy chạy các script 02, 03 và 04 trong thư mục database.'; }
+    else if (number === 2812) { status = 503; message = 'Chưa cài đủ thủ tục SQL. Hãy chạy các script 02, 03, 04 và 05 trong thư mục database.'; }
+    else if (number === 50023) { status = 403; message = 'Bạn không có quyền thực hiện thao tác lớp học phần.'; }
+    else if (number === 50024) { status = 404; message = 'Không tìm thấy lớp học phần.'; }
+    else if (number === 50025) { status = 400; message = error.message; }
+    else if (number >= 50020 && number <= 50029) { status = 409; message = error.message; }
     else if (number === 50070 || number === 50073) { status = 400; message = error.message; }
     else if (number === 50071) { status = 409; message = 'Tên đăng nhập, email hoặc mã hồ sơ đã tồn tại.'; }
     else if (number === 50072) { status = 403; message = 'Chỉ quản trị viên đang hoạt động được quản lý tài khoản.'; }

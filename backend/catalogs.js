@@ -28,6 +28,8 @@ function validate(catalog, body, routeKey) {
       if (field.type === 'code' || field.type === 'khoa') { value = value.toUpperCase(); if (!/^[A-Z0-9_-]+$/.test(value)) fail(); }
       if (field.type === 'select' && !field.choices.includes(value)) fail();
       if (['date', 'datetime'].includes(field.type) && !validDate(value, field.type === 'datetime')) fail();
+      // datetime-local omits :ss when seconds are zero; SQL ISO style 126 needs the full time.
+      if (field.type === 'datetime' && value.length === 16) value += ':00';
       if (field.type === 'year' && (!/^\d{4}-\d{4}$/.test(value) || Number(value.slice(0,4)) < 1900 || Number(value.slice(5)) !== Number(value.slice(0,4)) + 1)) fail();
     }
     values[field.name] = value;
