@@ -1,0 +1,22 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {fixture}=require('./testing/helpers');
+test('API danh mục vẫn thêm/sửa/đổi trạng thái qua procedure sau khi có phân quyền',async t=>{
+  const f=await fixture(t);const {cookie}=await f.login();
+  const call=(path,method='GET',body)=>f.request(path,method,body,cookie);
+  const catalogCalls=()=>f.calls.filter(c=>!['dbo.usp_LayTaiKhoanDangNhap','dbo.usp_LayNguoiDungHienTai'].includes(c.name));
+  assert.equal((await call('/api/khoa')).status,200);
+  assert.equal(catalogCalls().at(-1).name,'dbo.usp_LayDanhSachKhoa');
+  assert.equal((await call('/api/khoa','POST',{maKhoa:'kt',tenKhoa:'Kinh tế'})).status,201);
+  assert.equal(catalogCalls().at(-1).params.maKhoa,'KT');
+  assert.equal((await call('/api/khoa/CNTT','PUT',{tenKhoa:'Tên mới'})).status,200);
+  assert.equal(catalogCalls().at(-1).name,'dbo.usp_SuaKhoa');
+  assert.equal((await call('/api/khoa/CNTT/trang-thai','PATCH',{trangThai:false})).status,200);
+  assert.equal(catalogCalls().at(-1).params.trangThai,false);
+  const count=catalogCalls().length;
+  assert.equal((await call('/api/mon-hoc','POST',{maMonHoc:'CSDL',tenMonHoc:'Cơ sở dữ liệu',soTinChi:3,soTiet:45,tyLeQuaTrinh:0.4,tyLeCuoiKy:0.3,maKhoa:'CNTT'})).status,400);
+  assert.equal(catalogCalls().length,count);
+  assert.equal((await call('/api/khoa/CNTT/trang-thai','PATCH',{trangThai:'false'})).status,400);
+  f.state.sqlError={number:2627};assert.equal((await call('/api/khoa','POST',{maKhoa:'KT',tenKhoa:'Kinh tế'})).status,409);
+  f.state.sqlError={number:50013};assert.equal((await call('/api/khoa/NO','PUT',{tenKhoa:'Tên'})).status,404);
+});

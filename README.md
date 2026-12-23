@@ -2,6 +2,14 @@
 
 Website môn CSDL nâng cao. Frontend Next.js, API Express, SQL Server dùng Windows Authentication. Database hiện tại: `QuanLyGiangDay_V2`, 12 bảng.
 
+## Đợt cập nhật: tạo tài khoản
+
+QTV có thể xem, tìm kiếm và tạo tài khoản bốn vai trò. Xem [HUONG_DAN_TAO_TAI_KHOAN.md](HUONG_DAN_TAO_TAI_KHOAN.md).
+
+## Đợt cập nhật: đăng nhập và phân quyền
+
+Đã có đăng nhập bốn vai trò, cookie HttpOnly, bảo vệ API danh mục cho cán bộ, đăng xuất và đổi mật khẩu. Làm theo [HUONG_DAN_DANG_NHAP.md](HUONG_DAN_DANG_NHAP.md) để chạy procedure và tạo tài khoản thử trước khi dùng. Backend hiện quản lý phiên trong RAM; khởi động lại backend cần đăng nhập lại.
+
 ## Đợt cập nhật: danh mục
 
 - Tổng quan lấy số lượng thật từ API.
@@ -10,7 +18,7 @@ Website môn CSDL nâng cao. Frontend Next.js, API Express, SQL Server dùng Win
 - Kiểm tra trường bắt buộc, mã trùng, tỷ lệ điểm, số tín chỉ, sức chứa và ngày tháng.
 - Giữ endpoint khoa và dữ liệu đã có. Không thêm bảng, không nạp dữ liệu giả.
 
-Đăng nhập/phân quyền, hồ sơ GV/SV, lớp học phần, lịch, đăng ký học, điểm danh, điểm, đánh giá và hoạt động chưa được triển khai trong đợt này. API hiện chỉ phục vụ phát triển local.
+Hồ sơ GV/SV, lớp học phần, lịch, đăng ký học, điểm danh, điểm, đánh giá và hoạt động chưa được triển khai trong đợt này. API hiện chỉ phục vụ phát triển local.
 
 ## Cài đặt
 

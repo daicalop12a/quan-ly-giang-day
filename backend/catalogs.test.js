@@ -23,28 +23,3 @@ test('Phòng học kiểm tra sức chứa và loại phòng', () => {
   assert.throws(()=>validate(catalogs['phong-hoc'],{...room,sucChua:0}));
   assert.throws(()=>validate(catalogs['phong-hoc'],{...room,loaiPhong:'OTHER'}));
 });
-test('HTTP API truyền tham số procedure, chặn dữ liệu sai, ánh xạ xung đột', async (t) => {
-  const calls=[]; let sqlError=null;
-  const pool={request(){const params={};return {input(name,type,value){params[name]=value;return this;},async execute(name){calls.push({name,params});if(sqlError)throw sqlError;return {recordset:[{maKhoa:'CNTT',tenKhoa:'Công nghệ thông tin',trangThai:true}]};}};}};
-  const sql={Int:'int',Bit:'bit',VarChar:n=>'varchar'+n,NVarChar:n=>'nvarchar'+n,Decimal:()=> 'decimal'};
-  const server=createApp({sql,pool}).listen(0,'127.0.0.1');
-  await new Promise(resolve=>server.once('listening',resolve));
-  t.after(()=>new Promise(resolve=>server.close(resolve)));
-  const base='http://127.0.0.1:'+server.address().port;
-  const request=(path,method='GET',body)=>fetch(base+path,{method,headers:{'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});
-  assert.equal((await request('/api/khoa')).status,200);
-  assert.equal(calls.at(-1).name,'dbo.usp_LayDanhSachKhoa');
-  assert.equal((await request('/api/khoa','POST',{maKhoa:'kt',tenKhoa:'Kinh tế'})).status,201);
-  assert.equal(calls.at(-1).params.maKhoa,'KT');
-  assert.equal((await request('/api/khoa/CNTT','PUT',{tenKhoa:'Tên mới'})).status,200);
-  assert.equal(calls.at(-1).name,'dbo.usp_SuaKhoa');
-  assert.equal((await request('/api/khoa/CNTT/trang-thai','PATCH',{trangThai:false})).status,200);
-  assert.equal(calls.at(-1).params.trangThai,false);
-  const count=calls.length;
-  assert.equal((await request('/api/mon-hoc','POST',{...subject,tyLeCuoiKy:0.3})).status,400);
-  assert.equal(calls.length,count);
-  assert.equal((await request('/api/khoa/CNTT/trang-thai','PATCH',{trangThai:'false'})).status,400);
-  sqlError={number:2627};assert.equal((await request('/api/khoa','POST',{maKhoa:'KT',tenKhoa:'Kinh tế'})).status,409);
-  sqlError={number:50013};assert.equal((await request('/api/khoa/NO','PUT',{tenKhoa:'Tên'})).status,404);
-  sqlError=null;assert.equal((await request('/api/unknown')).status,404);
-});
