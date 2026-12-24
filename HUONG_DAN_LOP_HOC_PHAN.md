@@ -1,3 +1,5 @@
+> Cập nhật: bản 06/07 đã bổ sung các màn hình nghiệp vụ. Các ghi chú "bước tiếp theo" bên dưới mô tả đợt 05. Xem HUONG_DAN_NGHIEP_VU.md để áp dụng bản mới.
+
 # Quản lý lớp học phần và phân công giảng viên
 
 ## Áp dụng bản cập nhật

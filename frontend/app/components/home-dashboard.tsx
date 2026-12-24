@@ -2,16 +2,16 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { api, catalogs, type Row } from "../lib/catalogs";
-import { useAuth, roleNames } from './auth-provider';
+import { useAuth } from './auth-provider';
 export default function Home() {
   const { user } = useAuth();
   if (!user) return null;
   if (user.vaiTro === 'CANBO') return <CatalogDashboard />;
   if (user.vaiTro === 'QTV') return <><div className="page-heading"><div><p className="eyebrow">QUẢN TRỊ VIÊN</p><h1>Xin chào, {user.hoTen}</h1><p>Chuẩn bị tài khoản để mọi người sử dụng hệ thống.</p></div></div><section className="panel account-admin-card"><h2>Quản lý tài khoản</h2><p className="muted">Tạo tài khoản quản trị, cán bộ, giảng viên và sinh viên. Hồ sơ được nhập theo đúng vai trò.</p><Link href="/quan-tri/nguoi-dung" className="button primary">Mở quản lý tài khoản</Link></section><section className="panel"><h2>Tài khoản cá nhân</h2><p className="muted">Xem thông tin đăng nhập và đổi mật khẩu của bạn.</p><Link href="/ca-nhan" className="text-button">Xem tài khoản của tôi</Link></section></>;
   if (user.vaiTro === 'GIANGVIEN') return <><div className="page-heading"><div><p className="eyebrow">GIẢNG VIÊN</p><h1>Xin chào, {user.hoTen}</h1><p>Xem các lớp học phần được phân công cho bạn.</p></div></div><section className="panel"><h2>Lớp tôi phụ trách</h2><p className="muted">Danh sách lớp, môn học, học kỳ và sĩ số hiện tại.</p><Link className="button primary" href="/lop-hoc-phan">Xem lớp được phân công</Link></section></>;
-  const plans = ['Đăng ký lớp học phần và xem lịch học', 'Xem điểm, chuyên cần và đánh giá giảng dạy', 'Đăng ký hoạt động'];
-  return <><div className="page-heading"><div><p className="eyebrow">{roleNames[user.vaiTro].toLocaleUpperCase('vi')}</p><h1>Xin chào, {user.hoTen}</h1><p>Bạn đã đăng nhập bằng tài khoản {user.tenDangNhap}.</p></div></div><section className="panel welcome-panel"><div><h2>Tài khoản đã sẵn sàng</h2><p>Bạn có thể xem thông tin tài khoản, đổi mật khẩu và đăng xuất. Các chức năng nghiệp vụ dưới đây sẽ được triển khai ở giai đoạn tiếp theo.</p><Link href="/ca-nhan" className="button primary">Tài khoản của tôi</Link></div><div className="guide-box"><h3>Chức năng sắp triển khai</h3><ul className="upcoming-list">{plans.map(item=><li key={item}>{item}</li>)}</ul></div></section></>;
+  return <><div className="page-heading"><div><p className="eyebrow">SINH VIÊN</p><h1>Xin chào, {user.hoTen}</h1><p>Đăng ký học, theo dõi kết quả và tham gia hoạt động của trường.</p></div></div><section className="panel"><h2>Học tập và hoạt động</h2><div className="quick-links">{Object.entries({'dang-ky-hoc':'Đăng ký học','lich-hoc':'Lịch học','diem-danh':'Chuyên cần','bang-diem':'Kết quả học tập','danh-gia':'Đánh giá giảng dạy','hoat-dong':'Hoạt động'}).map(([k,v])=><Link key={k} href={'/nghiep-vu/'+k}>{v}</Link>)}</div></section></>;
 }
+
 function CatalogDashboard() {
   const [counts,setCounts] = useState<Record<string,number>>({});
   const [error,setError] = useState("");

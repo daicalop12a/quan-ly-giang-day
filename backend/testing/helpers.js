@@ -32,6 +32,7 @@ async function fixture(t, options = {}) {
       users.push({...params,maNguoiDung:id,trangThai:true});
       return {recordset:[{maNguoiDung:id}]};
     }
+    if(/^dbo\.usp_(Xem|Ghi)/.test(name)){if(state.operationError)throw state.operationError;return {recordsets:state.operationResult||[[],[]]};}
     const classResult=runClassProcedure(name,params);if(classResult)return classResult;
     if(state.sqlError)throw state.sqlError;
     return {recordset:[{maKhoa:'CNTT',tenKhoa:'Công nghệ thông tin',trangThai:true}]};

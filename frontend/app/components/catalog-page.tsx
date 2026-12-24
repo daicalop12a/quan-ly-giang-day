@@ -32,7 +32,7 @@ export default function CatalogPage({ slug,catalog }: { slug: string; catalog: C
   },[slug,needsKhoa]);
   useEffect(() => {
     const controller = new AbortController();
-    load(controller.signal).catch(e=>{ if (!controller.signal.aborted) setError(e.message); }).finally(()=>{if(!controller.signal.aborted) setLoading(false);});
+    Promise.resolve().then(()=>load(controller.signal)).catch(e=>{ if (!controller.signal.aborted) setError(e.message); }).finally(()=>{if(!controller.signal.aborted) setLoading(false);});
     return ()=>controller.abort();
   },[load]);
   const modalOpen = form !== null;

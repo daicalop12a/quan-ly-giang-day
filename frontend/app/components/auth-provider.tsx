@@ -31,7 +31,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const clear = useCallback(() => { version.current++;setUser(null);setLoading(false);setSessionError(''); },[]);
   useEffect(()=>{
     const controller = new AbortController();
-    refresh(controller.signal);
+    Promise.resolve().then(()=>{if(!controller.signal.aborted)return refresh(controller.signal);});
     const expired = () => { refresh(); };
     const focus = () => { refresh(); };
     window.addEventListener('qlgd:session-expired',expired);
@@ -40,7 +40,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const bc = new BroadcastChannel('qlgd-auth'); channel.current=bc;
       bc.onmessage = event => { if(event.data === 'logout') clear(); else if(event.data === 'login') refresh(); };
     }
-    return ()=>{controller.abort();version.current++;window.removeEventListener('qlgd:session-expired',expired);window.removeEventListener('focus',focus);channel.current?.close();channel.current=null;};
+    const invalidate=()=>{version.current++;};
+    return ()=>{controller.abort();invalidate();window.removeEventListener('qlgd:session-expired',expired);window.removeEventListener('focus',focus);channel.current?.close();channel.current=null;};
   },[refresh,clear]);
   async function login(name: string,password: string) {
     const value = await requestApi<User>('/api/v1/auth/login',{method:'POST',body:JSON.stringify({tenDangNhap:name,matKhau:password})});

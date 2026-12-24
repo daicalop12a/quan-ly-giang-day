@@ -20,8 +20,10 @@ export default function AppShell({children}:{children:ReactNode}) {
   if(loading) return <div className="session-screen" role="status">Đang kiểm tra phiên đăng nhập...</div>;
   if(sessionError) return <div className="session-screen"><section className="panel"><h1>Chưa kết nối được hệ thống</h1><p role="alert">{sessionError}</p><button className="button primary" onClick={()=>refresh()}>Thử lại</button></section></div>;
   if(!user) return <div className="session-screen" role="status">Đang chuyển đến trang đăng nhập...</div>;
-  const forbidden = (path.startsWith('/lop-hoc-phan') && !['CANBO','GIANGVIEN'].includes(user.vaiTro)) || (path.startsWith('/danh-muc/') && user.vaiTro !== 'CANBO') || (path.startsWith('/quan-tri/') && user.vaiTro !== 'QTV');
-  const forbiddenTitle = path.startsWith('/lop-hoc-phan') ? 'Chức năng dành cho cán bộ và giảng viên' : path.startsWith('/quan-tri/') ? 'Chức năng dành cho quản trị viên' : 'Chức năng dành cho cán bộ quản lý';
+  const operation=path.startsWith('/nghiep-vu/')?path.split('/')[2]:null;
+  const operationRoles:Record<string,string[]>={'tai-khoan':['QTV'],'ca-nhan':['QTV','CANBO','GIANGVIEN','SINHVIEN'],'bao-cao':['CANBO'],'dang-ky-hoc':['SINHVIEN'],'lich-hoc':['CANBO','GIANGVIEN','SINHVIEN'],'diem-danh':['CANBO','GIANGVIEN','SINHVIEN'],'bang-diem':['CANBO','GIANGVIEN','SINHVIEN'],'danh-gia':['CANBO','GIANGVIEN','SINHVIEN'],'hoat-dong':['CANBO','GIANGVIEN','SINHVIEN']};
+  const forbidden = (operation!==null&&!operationRoles[operation]?.includes(user.vaiTro)) || (path.startsWith('/lop-hoc-phan') && !['CANBO','GIANGVIEN'].includes(user.vaiTro)) || (path.startsWith('/danh-muc/') && user.vaiTro !== 'CANBO') || (path.startsWith('/quan-tri/') && user.vaiTro !== 'QTV');
+  const forbiddenTitle = operation ? 'Tài khoản không được sử dụng chức năng này' : path.startsWith('/lop-hoc-phan') ? 'Chức năng dành cho cán bộ và giảng viên' : path.startsWith('/quan-tri/') ? 'Chức năng dành cho quản trị viên' : 'Chức năng dành cho cán bộ quản lý';
   async function signOut() {
     setBusy(true);setError('');
     try{await logout();router.replace('/dang-nhap');}catch(e){setError(e instanceof Error?e.message:'Không thể đăng xuất.');}finally{setBusy(false);}

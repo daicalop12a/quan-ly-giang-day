@@ -34,7 +34,8 @@ export default function AccountManagement(){
   },[query,roleFilter,page,revision]);
   useEffect(()=>{
     if(!open)return;
-    const controller=new AbortController();setFacultyLoading(true);setFacultyError('');
+    const controller=new AbortController();
+    Promise.resolve().then(()=>{if(!controller.signal.aborted){setFacultyLoading(true);setFacultyError('');}});
     requestApi<Faculty[]>('/api/v1/nguoi-dung/khoa',{signal:controller.signal}).then(result=>{if(!controller.signal.aborted)setFaculties(result);}).catch(e=>{if(!controller.signal.aborted)setFacultyError(e.message);}).finally(()=>{if(!controller.signal.aborted)setFacultyLoading(false);});
     return()=>controller.abort();
   },[open]);
