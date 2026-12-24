@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Navigation from './navigation';
+import Chatbot from './chatbot';
 import { useAuth, roleNames } from './auth-provider';
 export default function AppShell({children}:{children:ReactNode}) {
   const {user,loading,sessionError,logout,refresh} = useAuth();
@@ -28,5 +29,5 @@ export default function AppShell({children}:{children:ReactNode}) {
     setBusy(true);setError('');
     try{await logout();router.replace('/dang-nhap');}catch(e){setError(e instanceof Error?e.message:'Không thể đăng xuất.');}finally{setBusy(false);}
   }
-  return <div className="app-shell"><Navigation/><div className="main-shell"><header className="topbar"><span>Hệ thống quản lý giảng dạy</span><div className="account-toolbar"><Link href="/ca-nhan" className="account-summary"><strong>{user.hoTen}</strong><small>{roleNames[user.vaiTro]}</small></Link><button className="button secondary" disabled={busy} onClick={signOut}>{busy?'Đang thoát...':'Đăng xuất'}</button></div></header><main className="page-content">{error&&<p role="alert" className="notice error">{error}</p>}{forbidden?<section className="panel"><p className="eyebrow">KHÔNG ĐỦ QUYỀN</p><h1>{forbiddenTitle}</h1><p className="muted">Tài khoản hiện tại không được truy cập chức năng này.</p><Link href="/" className="button primary">Về tổng quan</Link></section>:<div key={user.maNguoiDung}>{children}</div>}</main></div></div>;
+  return <div className="app-shell"><Navigation/><div className="main-shell"><header className="topbar"><span>Hệ thống quản lý giảng dạy</span><div className="account-toolbar"><Link href="/ca-nhan" className="account-summary"><strong>{user.hoTen}</strong><small>{roleNames[user.vaiTro]}</small></Link><button className="button secondary" disabled={busy} onClick={signOut}>{busy?'Đang thoát...':'Đăng xuất'}</button></div></header><main className="page-content">{error&&<p role="alert" className="notice error">{error}</p>}{forbidden?<section className="panel"><p className="eyebrow">KHÔNG ĐỦ QUYỀN</p><h1>{forbiddenTitle}</h1><p className="muted">Tài khoản hiện tại không được truy cập chức năng này.</p><Link href="/" className="button primary">Về tổng quan</Link></section>:<div key={user.maNguoiDung}>{children}<Chatbot key={user.maNguoiDung+':'+user.vaiTro}/></div>}</main></div></div>;
 }

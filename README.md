@@ -2,6 +2,10 @@
 
 Website môn CSDL nâng cao. Frontend Next.js, API Express, SQL Server dùng Windows Authentication. Database hiện tại: `QuanLyGiangDay_V2`, 12 bảng.
 
+## Chatbot Gemini
+
+Đã bổ sung khung chat tra cứu theo vai trò, dùng Gemini function calling và các procedure đọc hiện có. Xem [HUONG_DAN_CHATBOT.md](HUONG_DAN_CHATBOT.md) để tự thêm API key vào backend/.env và bật CHATBOT_ENABLED. Không cần SQL mới hay thư viện mới. Chưa kiểm thử Gemini thật trước khi cấu hình key.
+
 ## Bản nghiệp vụ tiếp theo (script 06 và 07)
 
 Đã bổ sung lịch học, đăng ký học, điểm danh, điểm và lịch sử sửa điểm, đánh giá giảng dạy, hoạt động, báo cáo, cập nhật/khóa tài khoản và hồ sơ. Xem [HUONG_DAN_NGHIEP_VU.md](HUONG_DAN_NGHIEP_VU.md) để áp dụng và kiểm thử. Chưa triển khai AI; chưa xác minh các procedure/trigger mới trên SQL Server thật.

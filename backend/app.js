@@ -6,6 +6,7 @@ const { createAuth } = require('./auth');
 const { createAccountRouter } = require('./accounts');
 const { createClassRouter } = require('./classes');
 const {createOperationRouter}=require('./operations');
+const {createChatbotRouter}=require('./chatbot');
 function createApp({ sql, pool }, authOptions = {}) {
   const app = express();
   app.disable('x-powered-by');
@@ -19,6 +20,7 @@ function createApp({ sql, pool }, authOptions = {}) {
   app.use('/api/v1/nguoi-dung', createAccountRouter({ sql, pool }, auth));
   app.use('/api/v1/lop-hoc-phan', createClassRouter({ sql, pool }, auth));
   app.use('/api/v1/nghiep-vu',createOperationRouter({sql,pool},auth));
+  app.use('/api/v1/chatbot',createChatbotRouter({sql,pool},auth,authOptions.chatbot||{}));
   app.get('/api/health', (req,res) => res.json({ success: true, message: 'Backend Quản lý giảng dạy đang hoạt động' }));
   function inputs(request, catalog, values) {
     for (const field of catalog.fields) {
